@@ -16,11 +16,13 @@ namespace link.magic.unity.sdk.Provider
         private readonly JsonSerializerSettings _jsonSerializerSettings =
             DefaultJsonSerializerSettingsFactory.BuildDefaultJsonSerializerSettings();
 
-        private readonly WebviewController _relayer = new();
+        private readonly WebviewController _relayer;
 
-        protected internal RpcProvider(UrlBuilder urlBuilder)
+        protected internal RpcProvider(UrlBuilder urlBuilder, GameObject canvas)
         {
             var url = _generateBoxUrl(urlBuilder);
+
+            _relayer = new(canvas);
 
             // init relayer
             _relayer.Load(url);

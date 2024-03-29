@@ -26,7 +26,7 @@ public class MagicUnityButton : MonoBehaviour
         Debug.Log(magic);
         var token = await magic.Auth.LoginWithEmailOtp("jamesrp13@gmail.com");
         Debug.Log("token: " + token);
-        result.text = $"token {token}";
+        // result.text = $"token {token}";
     }
 
     public async void GetMetadata()
@@ -43,5 +43,12 @@ public class MagicUnityButton : MonoBehaviour
         var isLogout = await magic.User.Logout();
         Debug.Log($"Logout: {isLogout.ToString()}");
         result.text = $"Logout: {isLogout.ToString()}";
+    }
+
+    public async void Test()
+    {
+        var canvas = GameObject.Find("Magic Example 1");
+        Debug.Log("Actual CANVAS");
+        Debug.Log(canvas);
     }
 }
